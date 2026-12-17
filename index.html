@@ -1,1041 +1,411 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio of Avula Venkata Naga Venu — Full Stack Developer and Computer Science Engineering student.">
+<meta name="theme-color" content="#020617">
+<title>Avula Venkata Naga Venu | Developer Portfolio</title>
 
-<title>Avula Venkata Naga Venu | Portfolio</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
-
-/* =========================
-   THEME
-========================= */
-
 :root{
-  --primary:#00f5ff;
-  --secondary:#7c3aed;
-  --accent:#22c55e;
-
-  --bg:#020617;
-  --card:rgba(255,255,255,0.04);
-  --text:#e2e8f0;
-  --muted:#94a3b8;
-  --border:rgba(255,255,255,0.08);
-
-  --serif:'Cormorant Garamond', serif;
-  --sans:'DM Sans', sans-serif;
+  --primary:#00f5ff;--secondary:#7c3aed;--accent:#22c55e;
+  --bg:#020617;--card:rgba(255,255,255,.04);--text:#e2e8f0;
+  --muted:#94a3b8;--border:rgba(255,255,255,.08);
+  --serif:'Cormorant Garamond',serif;--sans:'DM Sans',sans-serif;
 }
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:var(--sans);background:radial-gradient(circle at top,#1e293b,#020617 58%);color:var(--text);overflow-x:hidden;line-height:1.7}
+a{color:inherit}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+nav{position:fixed;top:0;width:100%;padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(2,6,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:1000}
+.logo{font-size:1.45rem;font-weight:700;color:var(--primary);text-decoration:none;white-space:nowrap}
+.nav-links{display:flex;gap:20px;list-style:none;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;transition:.3s}
+.nav-links a:hover,.nav-links a.active{color:var(--primary)}
+.menu-toggle{display:none;background:none;border:0;color:var(--primary);font-size:1.5rem;cursor:pointer}
+section{padding:6rem 8%;scroll-margin-top:65px}
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:space-between;gap:55px;padding-top:120px}
+.hero-content{flex:1}
+.eyebrow{color:var(--accent);letter-spacing:3px;text-transform:uppercase;font-size:.8rem;font-weight:700}
+.hero-name{font:700 clamp(2.8rem,6vw,5rem)/1.05 var(--serif);margin:12px 0;background:linear-gradient(90deg,var(--primary),var(--secondary));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-title{color:var(--muted);font-size:clamp(1.05rem,2vw,1.35rem)}
+.hero-desc{margin-top:22px;color:#cbd5e1;max-width:720px;font-size:1.02rem}
+.hero-buttons{margin-top:30px;display:flex;gap:15px;flex-wrap:wrap}
+.btn-primary,.btn-outline{display:inline-flex;align-items:center;gap:9px;padding:11px 24px;border-radius:35px;text-decoration:none;font-weight:700;transition:.3s}
+.btn-primary{color:#fff;background:linear-gradient(90deg,var(--primary),var(--secondary))}
+.btn-outline{color:var(--primary);border:1px solid var(--primary)}
+.btn-primary:hover,.btn-outline:hover{transform:translateY(-4px);box-shadow:0 8px 25px rgba(0,245,255,.13)}
+.hero-socials{display:flex;gap:18px;margin-top:25px}
+.hero-socials a{color:var(--muted);font-size:1.35rem;transition:.3s}
+.hero-socials a:hover{color:var(--primary);transform:translateY(-3px)}
+.hero-image img{width:270px;height:310px;object-fit:cover;border-radius:25px;border:2px solid var(--primary);box-shadow:0 0 35px rgba(0,245,255,.25);transition:.4s}
+.hero-image img:hover{transform:scale(1.035)}
+.section-title{font:600 clamp(2.3rem,4vw,3rem) var(--serif);margin-bottom:2.2rem}
+.section-title:after{content:"";display:block;width:70px;height:4px;margin-top:9px;background:linear-gradient(90deg,var(--primary),var(--secondary))}
+.section-intro{color:var(--muted);max-width:780px;margin-top:-1.3rem;margin-bottom:2rem}
+.about-text{color:#cbd5e1;line-height:2;font-size:1.04rem;max-width:1050px}
+.about-highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.highlight{padding:18px;border:1px solid var(--border);border-radius:15px;background:var(--card)}
+.highlight strong{display:block;color:var(--primary);font-size:1.4rem}
+.highlight span{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:23px}
+.card{background:var(--card);border:1px solid var(--border);padding:25px;border-radius:18px;backdrop-filter:blur(12px);transition:.3s;min-width:0}
+.card:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(0,0,0,.35);border-color:rgba(0,245,255,.22)}
+.card h3{color:var(--primary);font-size:1.18rem;line-height:1.4;margin-bottom:10px}
+.card p,.card li{color:#cbd5e1;line-height:1.75;font-size:.95rem}
+.card ul{padding-left:19px;margin:12px 0}
+.meta{color:var(--accent)!important;font-size:.86rem!important;font-weight:600;margin-bottom:10px}
+.tag-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font-size:.78rem;color:#c4b5fd;background:rgba(124,58,237,.13);border:1px solid rgba(124,58,237,.25);padding:4px 10px;border-radius:20px}
+.card-links{display:flex;gap:15px;flex-wrap:wrap;margin-top:18px}
+.card-links a{color:var(--primary);text-decoration:none;font-size:.9rem}
+.card-links a:hover{text-decoration:underline}
+.timeline{display:flex;flex-direction:column;gap:20px}
+.timeline .card{border-left:3px solid var(--primary)}
 
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  scroll-behavior:smooth;
+.skill-card h3{margin-bottom:12px}
+.skill-card p{color:#cbd5e1}
+.skill-icon{font-size:1.5rem;color:var(--accent);margin-bottom:12px}
+.project-card{display:flex;flex-direction:column}
+.project-card .project-type{font-size:.78rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);font-weight:700;margin-bottom:8px}
+.project-card .card-links{margin-top:auto;padding-top:18px}
+.project-note{color:var(--muted);font-size:.82rem;margin-top:12px}
+.contact-container{display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.contact-info p{margin-bottom:17px;color:#cbd5e1;overflow-wrap:anywhere}
+.contact-info i{color:var(--primary);width:22px;margin-right:8px}
+.contact-info a{color:var(--primary);text-decoration:none}
+.contact-form input,.contact-form textarea{width:100%;padding:14px;margin-bottom:15px;background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;color:white;font:inherit}
+.contact-form input:focus,.contact-form textarea:focus{outline:1px solid var(--primary)}
+.contact-form textarea{min-height:145px;resize:vertical}
+.contact-form button{border:0;cursor:pointer;font:inherit}
+.form-note{color:var(--muted);font-size:.82rem;margin-top:8px}
+footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--border)}
+footer a{color:var(--primary);text-decoration:none}
+@media(max-width:1050px){.nav-links{gap:12px}.nav-links a{font-size:.82rem}}
+@media(max-width:850px){
+  nav{padding:1rem 5%}.menu-toggle{display:block}
+  .nav-links{display:none;position:absolute;top:100%;left:0;width:100%;padding:18px 5%;background:rgba(2,6,23,.97);border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start}
+  .nav-links.open{display:flex}
+  #hero{flex-direction:column-reverse;text-align:center;justify-content:center;padding-top:135px}
+  .hero-desc{margin-left:auto;margin-right:auto}
+  .hero-buttons,.hero-socials{justify-content:center}
+  .hero-image img{width:220px;height:245px}
+  .contact-container{grid-template-columns:1fr}
 }
-
-body{
-  font-family:var(--sans);
-  background:radial-gradient(circle at top,#1e293b,#020617);
-  color:var(--text);
-  overflow-x:hidden;
-}
-
-/* =========================
-   NAVBAR
-========================= */
-
-nav{
-  position:fixed;
-  width:100%;
-  padding:1.2rem 3rem;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:rgba(2,6,23,0.75);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--border);
-  z-index:1000;
-}
-
-.logo{
-  font-size:1.5rem;
-  font-weight:bold;
-  color:var(--primary);
-}
-
-.nav-links{
-  display:flex;
-  gap:25px;
-  list-style:none;
-}
-
-.nav-links a{
-  color:var(--muted);
-  text-decoration:none;
-  transition:0.3s;
-  font-size:0.95rem;
-}
-
-.nav-links a:hover{
-  color:var(--primary);
-}
-
-/* =========================
-   HERO
-========================= */
-
-#hero{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 8%;
-  gap:50px;
-}
-
-.hero-content{
-  flex:1;
-}
-
-.hero-name{
-  font-size:4.5rem;
-  font-family:var(--serif);
-  line-height:1.1;
-
-  background:linear-gradient(
-  90deg,
-  var(--primary),
-  var(--secondary)
-  );
-
-  -webkit-background-clip:text;
-  color:transparent;
-
-  text-shadow:0 0 25px rgba(0,245,255,0.25);
-}
-
-.hero-title{
-  margin-top:15px;
-  color:var(--muted);
-  font-size:1.3rem;
-}
-
-.hero-desc{
-  margin-top:25px;
-  color:#cbd5e1;
-  max-width:650px;
-  line-height:1.8;
-  font-size:1.05rem;
-}
-
-.hero-buttons{
-  margin-top:35px;
-  display:flex;
-  gap:20px;
-  flex-wrap:wrap;
-}
-
-.btn-primary{
-  display:inline-block;
-  padding:12px 28px;
-  border-radius:35px;
-  text-decoration:none;
-  color:white;
-  background:linear-gradient(
-  90deg,
-  var(--primary),
-  var(--secondary)
-  );
-  transition:0.3s;
-  font-weight:600;
-}
-
-.btn-primary:hover{
-  transform:translateY(-4px);
-}
-
-.btn-outline{
-  display:inline-block;
-  padding:12px 28px;
-  border-radius:35px;
-  text-decoration:none;
-  color:var(--primary);
-  border:1px solid var(--primary);
-  transition:0.3s;
-}
-
-.btn-outline:hover{
-  background:rgba(0,245,255,0.08);
-}
-
-.hero-image img{
-  width:280px;
-  border-radius:25px;
-  border:2px solid var(--primary);
-  box-shadow:0 0 35px rgba(0,245,255,0.35);
-  transition:0.4s;
-}
-
-.hero-image img:hover{
-  transform:scale(1.04);
-}
-
-/* =========================
-   SECTIONS
-========================= */
-
-section{
-  padding:6rem 8%;
-}
-
-.section-title{
-  font-size:3rem;
-  margin-bottom:2.5rem;
-  font-family:var(--serif);
-}
-
-.section-title::after{
-  content:"";
-  width:70px;
-  height:4px;
-  display:block;
-  margin-top:10px;
-
-  background:linear-gradient(
-  90deg,
-  var(--primary),
-  var(--secondary)
-  );
-}
-
-/* =========================
-   CARDS
-========================= */
-
-.grid{
-  display:grid;
-  grid-template-columns:
-  repeat(auto-fit,minmax(280px,1fr));
-  gap:25px;
-}
-
-.card{
-  background:var(--card);
-  border:1px solid var(--border);
-  padding:25px;
-  border-radius:18px;
-  backdrop-filter:blur(12px);
-  transition:0.3s;
-}
-
-.card:hover{
-  transform:translateY(-8px);
-  box-shadow:0 10px 30px rgba(0,0,0,0.4);
-}
-
-.card h3{
-  margin-bottom:15px;
-  color:var(--primary);
-}
-
-.card p{
-  color:#cbd5e1;
-  line-height:1.7;
-}
-
-/* =========================
-   ABOUT
-========================= */
-
-.about-text{
-  color:#cbd5e1;
-  line-height:2;
-  font-size:1.05rem;
-}
-
-/* =========================
-   TIMELINE
-========================= */
-
-.timeline{
-  display:flex;
-  flex-direction:column;
-  gap:25px;
-}
-
-/* =========================
-   CONTACT
-========================= */
-
-.contact-container{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:40px;
-}
-
-.contact-info p{
-  margin-bottom:18px;
-  color:#cbd5e1;
-}
-
-.contact-info i{
-  color:var(--primary);
-  margin-right:10px;
-}
-
-.contact-form input,
-.contact-form textarea{
-  width:100%;
-  padding:14px;
-  margin-bottom:18px;
-  background:transparent;
-  border:1px solid var(--border);
-  border-radius:10px;
-  color:white;
-}
-
-.contact-form textarea{
-  min-height:140px;
-  resize:none;
-}
-
-.contact-form button{
-  border:none;
-  cursor:pointer;
-}
-
-/* =========================
-   FOOTER
-========================= */
-
-footer{
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  border-top:1px solid var(--border);
-}
-
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media(max-width:900px){
-
-  #hero{
-    flex-direction:column-reverse;
-    justify-content:center;
-    text-align:center;
-    padding-top:120px;
-  }
-
-  .hero-desc{
-    margin:auto;
-    margin-top:25px;
-  }
-
-  .hero-buttons{
-    justify-content:center;
-  }
-
-  .contact-container{
-    grid-template-columns:1fr;
-  }
-
-  nav{
-    padding:1rem;
-    flex-direction:column;
-    gap:15px;
-  }
-
-  .nav-links{
-    flex-wrap:wrap;
-    justify-content:center;
-  }
-
-  .hero-name{
-    font-size:3rem;
-  }
-}
-
+@media(max-width:560px){section{padding:5rem 6%}.about-highlights{grid-template-columns:1fr}.hero-name{font-size:2.8rem}.card{padding:21px}}
 </style>
 </head>
-
 <body>
-
-<!-- =========================
-     NAVBAR
-========================= -->
+<canvas id="particles" aria-hidden="true"></canvas>
 
 <nav>
-
-  <div class="logo">
-    Naga Venu
-  </div>
-
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#internship">Internship</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#achievements">Achievements</a></li>
-    <li><a href="#contact">Contact</a></li>
+  <a class="logo" href="#hero">Naga Venu</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li><li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li><li><a href="#internship">Experience</a></li>
+    <li><a href="#projects">Projects</a></li><li><a href="#research">Research</a></li>
+    <li><a href="#certifications">Certificates</a></li><li><a href="#contact">Contact</a></li>
   </ul>
-
 </nav>
 
-<!-- =========================
-     HERO
-========================= -->
-
 <section id="hero">
-
   <div class="hero-content">
-
-    <h1 class="hero-name">
-      Avula Venkata Naga Venu
-    </h1>
-
-    <p class="hero-title">
-      Full Stack Developer • Machine Learning Engineer
-    </p>
-
-    <p class="hero-desc">
-
-      Passionate Computer Science Engineering student focused on
-      Full Stack Web Development, Artificial Intelligence,
-      and Medical Image Segmentation.
-
-      Experienced in building responsive web applications,
-      secure backend systems, and AI-powered healthcare solutions
-      using technologies like React, Node.js, MongoDB,
-      U-Net, and MedSAM.
-
-    </p>
-
+    <p class="eyebrow">Computer Science Engineering Student</p>
+    <h1 class="hero-name">Avula Venkata Naga Venu</h1>
+    <p class="hero-title">Full Stack Developer · Machine Learning Enthusiast</p>
+    <p class="hero-desc">I build responsive web applications and practical software solutions, with experience across frontend development, backend APIs, databases and deep-learning-based medical image segmentation. I enjoy understanding how systems work end to end and turning ideas into useful applications.</p>
     <div class="hero-buttons">
-
-      <a href="#projects" class="btn-primary">
-        View Projects
-      </a>
-
-      <a href="#contact" class="btn-outline">
-        Contact Me
-      </a>
-
+      <a href="#projects" class="btn-primary"><i class="fa-solid fa-code"></i> Explore Projects</a>
+      <a href="./assets/AvulaVenkataNagaVenuu2.pdf" class="btn-outline" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> View Resume</a>
+      <a href="#contact" class="btn-outline"><i class="fa-regular fa-envelope"></i> Contact Me</a>
     </div>
-
+    <div class="hero-socials">
+      <a href="https://github.com/AvulaVenkataNagaVenu" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://linkedin.com/in/venkatanagavenu-avula" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="mailto:venkatanagavenuavula@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+    </div>
   </div>
-
-  <div class="hero-image">
-
-    <img src="portfolio img.png" alt="Venu">
-
-  </div>
-
+  <div class="hero-image"><img src="./img/portfolio img.png" alt="Portrait of Avula Venkata Naga Venu"></div>
 </section>
-
-<!-- =========================
-     ABOUT
-========================= -->
 
 <section id="about">
-
-  <h2 class="section-title">
-    About Me
-  </h2>
-
-  <p class="about-text">
-
-    I am currently pursuing Bachelor of Technology in
-    Computer Science and Engineering at
-    Manav Rachna International Institute of Research and Studies,
-    Faridabad.
-
-    I am passionate about creating modern web applications,
-    solving real-world problems through technology,
-    and exploring Artificial Intelligence and Machine Learning.
-
-    My major interest areas include Full Stack Development,
-    Medical Image Segmentation, Deep Learning,
-    and Healthcare AI systems.
-
-    I enjoy working on innovative projects,
-    learning emerging technologies,
-    and continuously improving my technical and problem-solving skills.
-
-  </p>
-
+  <h2 class="section-title">About Me</h2>
+  <p class="about-text">I am pursuing a Bachelor of Technology in Computer Science and Engineering at Manav Rachna International Institute of Research and Studies (2023–2027). My interests are in full-stack web development, software engineering and applied machine learning. I have worked with JavaScript, React, Next.js, Node.js, Express, MongoDB and Python-based deep-learning workflows. Through projects such as Spendly, Blood Bank Management System, medical image segmentation and emotion detection, I have practised building user interfaces, designing APIs, managing data and exploring machine-learning workflows. I have completed my 7th semester, and my CGPA through the 6th semester is 7.6. I have also completed internships and technical training, and my medical image segmentation research paper has been published. I value continuous learning, collaboration and writing maintainable solutions to real-world problems.</p>
+  <div class="about-highlights">
+    <div class="highlight"><strong>Full Stack</strong><span>Frontend, backend and database development</span></div>
+    <div class="highlight"><strong>AI / ML</strong><span>Deep learning and medical image segmentation</span></div>
+    <div class="highlight"><strong>2027</strong><span>Expected B.Tech graduation</span></div>
+  </div>
 </section>
-
-<!-- =========================
-     EDUCATION
-========================= -->
 
 <section id="education">
-
-  <h2 class="section-title">
-    Education
-  </h2>
-
+  <h2 class="section-title">Education</h2>
   <div class="grid">
-
-    <div class="card">
-      <h3>
-        B.Tech — Computer Science & Engineering
-      </h3>
-
-      <p>
-        Manav Rachna International Institute of
-        Research and Studies, Faridabad
-      </p>
-
-      <br>
-
-      <p>
-        2023 – 2027
-      </p>
-
-      <p>
-        CGPA: 7.48
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>
-        Intermediate Education
-      </h3>
-
-      <p>
-        NRI Junior College, Guntur
-      </p>
-
-      <br>
-
-      <p>
-        2021 – 2023
-      </p>
-
-      <p>
-        Percentage: 97.6%
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>
-        Secondary Education
-      </h3>
-
-      <p>
-        A.P.R School, Ganapavaram
-      </p>
-
-      <br>
-
-      <p>
-        2020 – 2021
-      </p>
-
-      <p>
-        Percentage: 91%
-      </p>
-    </div>
-
+    <article class="card"><h3>B.Tech — Computer Science & Engineering</h3><p class="meta">August 2023 – May 2027</p><p>Manav Rachna International Institute of Research and Studies, Faridabad</p><p><strong>CGPA:</strong> 7.6 (up to 6th semester)</p><p><strong>Current status:</strong> 7th semester completed</p></article>
+    <article class="card"><h3>Intermediate</h3><p class="meta">2021 – 2023</p><p>NRI Junior College, Andhra Pradesh</p><p><strong>Percentage:</strong> 97.6%</p></article>
+    <article class="card"><h3>Secondary School</h3><p class="meta">2020 – 2021</p><p>A.P.R. School, Ganapavaram</p><p><strong>Percentage:</strong> 95%</p></article>
   </div>
-
 </section>
-
-<!-- =========================
-     SKILLS
-========================= -->
 
 <section id="skills">
-
-  <h2 class="section-title">
-    Skills
-  </h2>
-
+  <h2 class="section-title">Technical Skills</h2>
   <div class="grid">
-
-    <div class="card">
-      <h3>Programming Languages</h3>
-      <p>Python, SQL, JavaScript</p>
-    </div>
-
-    <div class="card">
-      <h3>Frontend Development</h3>
-      <p>HTML, CSS, JavaScript, React.js</p>
-    </div>
-
-    <div class="card">
-      <h3>Backend Development</h3>
-      <p>Node.js, Express.js</p>
-    </div>
-
-    <div class="card">
-      <h3>Database</h3>
-      <p>MongoDB, MySQL</p>
-    </div>
-
-    <div class="card">
-      <h3>Machine Learning</h3>
-      <p>
-        Scikit-learn, Pandas,
-        NumPy, Data Visualization
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Medical AI</h3>
-      <p>
-        U-Net, MedSAM,
-        Medical Image Segmentation
-      </p>
-    </div>
-
-
-
-    <div class="card">
-      <h3>Soft Skills</h3>
-      <p>
-        Adaptability,
-        Collaboration
-      </p>
-    </div>
-
+    <article class="card skill-card"><div class="skill-icon"><i class="fa-solid fa-code"></i></div><h3>Programming</h3><p>JavaScript, Python, SQL</p></article>
+    <article class="card skill-card"><div class="skill-icon"><i class="fa-solid fa-laptop-code"></i></div><h3>Frontend Development</h3><p>HTML5, CSS3, JavaScript, React.js, Next.js, Tailwind CSS</p></article>
+    <article class="card skill-card"><div class="skill-icon"><i class="fa-solid fa-server"></i></div><h3>Backend Development</h3><p>Node.js, Express.js, REST APIs, JWT authentication</p></article>
+    <article class="card skill-card"><div class="skill-icon"><i class="fa-solid fa-database"></i></div><h3>Databases</h3><p>MongoDB, Mongoose, MySQL</p></article>
+    <article class="card skill-card"><div class="skill-icon"><i class="fa-solid fa-brain"></i></div><h3>Machine Learning</h3><p>Python, PyTorch, NumPy, OpenCV, U-Net, MedSAM</p></article>
+    <article class="card skill-card"><div class="skill-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div><h3>Tools & Practices</h3><p>Git, GitHub, VS Code, API integration, responsive design</p></article>
   </div>
-
 </section>
-
-<!-- =========================
-     INTERNSHIP
-========================= -->
 
 <section id="internship">
-
-  <h2 class="section-title">
-    Internship Experience
-  </h2>
-
+  <h2 class="section-title">Internship Experience</h2>
   <div class="timeline">
-
-    <div class="card">
-
-      <h3>
-        Machine Learning Intern
-      </h3>
-
-      <p>
-        Centre for Health Innovation (CHI)
-        — Manav Rachna International Institute
-        of Research and Studies
-      </p>
-
-      <br>
-
-      <p>
-        June 2025 – July 2025
-      </p>
-
-      <br>
-
-      <p>
-
-        • Designed and implemented U-Net models
-        for medical image segmentation tasks.
-
-        <br><br>
-
-        • Worked with MedSAM model for accurate
-        tumor segmentation and improved prediction quality.
-
-        <br><br>
-
-        • Performed preprocessing of medical datasets,
-        annotation management, and mask generation.
-
-        <br><br>
-
-        • Evaluated segmentation results using
-        Dice Coefficient and accuracy metrics.
-
-        <br><br>
-
-        • Assisted in model output integration,
-        analysis, and validation processes.
-
-      </p>
-
-    </div>
-
+    <article class="card">
+      <h3>Full Stack Web Developer Intern — Engineers World Pvt. Ltd.</h3>
+      <p class="meta">February 2026 – August 2026 · Online</p>
+      <ul>
+        <li>Worked with modern full-stack web technologies including React.js, Next.js, Node.js and Express.js.</li>
+        <li>Practised developing responsive user interfaces and connecting frontend components with backend services.</li>
+        <li>Worked with RESTful API concepts, MongoDB data operations and JWT-based authentication workflows.</li>
+        <li>Used Tailwind CSS to build and style responsive application interfaces.</li>
+      </ul>
+      <div class="tag-list"><span class="tag">React.js</span><span class="tag">Next.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">MongoDB</span><span class="tag">JWT</span></div>
+    </article>
+    <article class="card">
+      <h3>Machine Learning Intern — Centre for Health Innovation (CHI), Manav Rachna</h3>
+      <p class="meta">June 2025 – July 2025 · Hybrid</p>
+      <ul>
+        <li>Worked on deep-learning workflows for medical image segmentation using U-Net and MedSAM.</li>
+        <li>Prepared and processed medical imaging data and segmentation masks for model experiments.</li>
+        <li>Explored segmentation evaluation using Dice score and reviewed prediction outputs.</li>
+        <li>Contributed to experiments comparing segmentation approaches for medical imaging tasks.</li>
+      </ul>
+      <div class="tag-list"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">U-Net</span><span class="tag">MedSAM</span><span class="tag">OpenCV</span></div>
+    </article>
+  
+    <article class="card">
+      <h3>Introduction to Machine Learning — Training Programme, IIIT Delhi</h3>
+      <p class="meta">1 February 2026 – 31 March 2026</p>
+      <ul>
+        <li>Successfully completed the training programme on Introduction to Machine Learning.</li>
+        <li>Organised by Indraprastha Institute of Information Technology Delhi under the project “Multilevel Capacity Building and Skilling in Industry-aligned Emerging Technologies”.</li>
+        <li>Programme funded by the Ministry of Electronics and Information Technology, Government of India.</li>
+      </ul>
+      <div class="tag-list"><span class="tag">Machine Learning</span><span class="tag">IIIT Delhi</span><span class="tag">MeitY</span></div>
+    </article>
   </div>
-
 </section>
-
-<!-- =========================
-     PROJECTS
-========================= -->
 
 <section id="projects">
-
-  <h2 class="section-title">
-    Projects
-  </h2>
-
+  <h2 class="section-title">Featured Projects</h2>
+  <p class="section-intro">Selected academic and personal projects demonstrating full-stack development, database integration and applied deep learning.</p>
   <div class="grid">
+    <article class="card project-card">
+      <p class="project-type">Full Stack Web Application · 2026</p>
+      <h3>SPENDLY — Expense Tracking & Budget Management</h3>
+      <p>Developed a full-stack expense management application that helps users record transactions, monitor spending patterns and manage monthly budgets through a centralized dashboard.</p>
+      <ul>
+        <li><strong>Authentication & profile:</strong> User sign-in and profile management to keep each user's expense data associated with their account.</li>
+        <li><strong>Expense management:</strong> Create, view, update and delete expense records, with category-based organization.</li>
+        <li><strong>Dashboard & analytics:</strong> Present total spending, transaction summaries and category-wise spending breakdowns.</li>
+        <li><strong>Filtering:</strong> Filter transactions using predefined periods and custom date ranges.</li>
+        <li><strong>Budget tracking:</strong> Monthly budget management with alerts when spending reaches configured thresholds.</li>
+        <li><strong>Reports & assistant:</strong> PDF export and an AI assistant for questions about spending context.</li>
+      </ul>
+      <div class="tag-list"><span class="tag">Next.js</span><span class="tag">React.js</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">MongoDB</span><span class="tag">Mongoose</span><span class="tag">Tailwind CSS</span></div>
+      <p class="project-note">Architecture: Next.js/React frontend → Express REST API → Mongoose models → MongoDB. AI assistant requests are handled by a backend API integration.</p>
+      <div class="card-links"><a href="https://github.com/AvulaVenkataNagaVenu" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub profile</a></div>
+    </article>
 
-    <!-- PROJECT 1 -->
+    <article class="card project-card">
+      <p class="project-type">Full Stack Web Application · 2025</p>
+      <h3>Blood Bank Management System</h3>
+      <p>Built a MERN-stack application to organize blood donor information, monitor blood availability and support hospital blood requests.</p>
+      <ul>
+        <li><strong>Donor management:</strong> Maintain donor information and make donor records easier to manage.</li>
+        <li><strong>Blood inventory:</strong> Track blood stock and availability by blood group.</li>
+        <li><strong>Hospital requests:</strong> Support the workflow for hospitals requesting required blood units.</li>
+        <li><strong>Authentication:</strong> Use JWT-based authentication and bcrypt password hashing.</li>
+        <li><strong>Access control:</strong> Organize protected functionality according to user roles.</li>
+        <li><strong>API integration:</strong> Connect React components to Express REST APIs and MongoDB through Mongoose.</li>
+      </ul>
+      <div class="tag-list"><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">MongoDB</span><span class="tag">Mongoose</span><span class="tag">JWT</span><span class="tag">bcrypt</span><span class="tag">Axios</span><span class="tag">Tailwind CSS</span></div>
+      <p class="project-note">Architecture: React frontend → Axios/API requests → Express backend → MongoDB database.</p>
+      <div class="card-links"><a href="https://github.com/AvulaVenkataNagaVenu" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub profile</a></div>
+    </article>
 
-    <div class="card">
+    <article class="card project-card">
+      <p class="project-type">AI / Machine Learning · Final-Year Project</p>
+      <h3>Emotion Detection System — Facial & Text-Based Analysis</h3>
+      <p>A multimodal emotion analysis project designed to identify emotional expressions from facial images or webcam input and text, then present relevant results through an application dashboard.</p>
+      <ul>
+        <li><strong>Facial emotion analysis:</strong> Uses a CNN-based image classification workflow to classify facial expressions into emotion categories.</li>
+        <li><strong>Text emotion analysis:</strong> Uses a BERT-based NLP workflow to classify emotions expressed in text.</li>
+        <li><strong>Application experience:</strong> Planned features include image upload or webcam input, text input, emotion results, recommendations and an analysis history/dashboard.</li>
+        <li><strong>Backend and data:</strong> Designed around a web frontend, Python-based model service and database-backed application workflow.</li>
+      </ul>
+      <div class="tag-list"><span class="tag">Python</span><span class="tag">CNN</span><span class="tag">BERT</span><span class="tag">Deep Learning</span><span class="tag">NLP</span><span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">MySQL</span></div>
+      <p class="project-note">Project in development. The listed features describe the planned system and should not be interpreted as all already deployed.</p>
+      <div class="card-links"><a href="https://github.com/AvulaVenkataNagaVenu" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub profile</a></div>
 
-      <h3>
-        Blood Bank Management System
-      </h3>
+    </article>
 
-      <p>
-
-        Developed a complete Full Stack MERN web application
-        for managing blood donors,
-        blood stock,
-        hospitals,
-        and blood request operations.
-
-        <br><br>
-
-        Implemented secure authentication and authorization
-        using JWT and bcrypt with protected routes
-        and role-based access management.
-
-        <br><br>
-
-        Integrated RESTful APIs with MongoDB using Mongoose
-        for smooth frontend-backend communication.
-
-        <br><br>
-
-        Designed a responsive user interface using
-        React.js, Axios, HTML, CSS, and Tailwind CSS.
-
-        <br><br>
-
-        <strong>Technologies Used:</strong>
-
-        React.js,
-        Node.js,
-        Express.js,
-        MongoDB,
-        JWT,
-        Tailwind CSS,
-        Axios
-
-      </p>
-
-    </div>
-
-    <!-- PROJECT 2 -->
-
-    <div class="card">
-
-      <h3>
-        Medical Image Segmentation
-        using U-Net & MedSAM
-      </h3>
-
-      <p>
-
-        Developed deep learning-based medical image
-        segmentation models for detecting tumors
-        and segmenting medical imaging datasets.
-
-        <br><br>
-
-        Implemented U-Net architecture for semantic segmentation
-        and used MedSAM for improved medical image predictions.
-
-        <br><br>
-
-        Handled image preprocessing,
-        mask creation,
-        annotation management,
-        and dataset preparation.
-
-        <br><br>
-
-        Evaluated model performance using
-        Dice Coefficient,
-        accuracy metrics,
-        and segmentation analysis.
-
-        <br><br>
-
-        <strong>Technologies Used:</strong>
-
-        Python,
-        NumPy,
-        OpenCV,
-        U-Net,
-        MedSAM,
-        Deep Learning
-
-      </p>
-
-    </div>
-
-    
-
+    <article class="card project-card">
+      <p class="project-type">Deep Learning · Research Project · 2025</p>
+      <h3>Medical Image Segmentation — U-Net & MedSAM</h3>
+      <p>Studied and evaluated deep-learning approaches for organ-wise medical image segmentation, comparing a 2D U-Net model with MedSAM on medical imaging datasets.</p>
+      <ul>
+        <li><strong>Data preparation:</strong> Worked with medical image slices, preprocessing and segmentation masks.</li>
+        <li><strong>U-Net implementation:</strong> Trained a 2D U-Net segmentation model for pixel-level mask prediction.</li>
+        <li><strong>MedSAM comparison:</strong> Explored MedSAM as a promptable medical image segmentation approach and compared its outputs with CNN/U-Net results.</li>
+        <li><strong>Evaluation:</strong> Used Dice coefficient and loss to assess segmentation performance.</li>
+        <li><strong>Research:</strong> Contributed to a comparative study of segmentation approaches for medical imaging.</li>
+      </ul>
+      <div class="tag-list"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">OpenCV</span><span class="tag">NumPy</span><span class="tag">U-Net</span><span class="tag">MedSAM</span><span class="tag">Deep Learning</span></div>
+      <p class="project-note">Reported experiment: 2D U-Net reached a Dice score of 0.9297 at epoch 10 in the referenced experiment. Results depend on dataset and evaluation setup.</p>
+      <div class="card-links"><a href="#research"><i class="fa-solid fa-book-open"></i> Research details</a><a href="https://github.com/AvulaVenkataNagaVenu" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub profile</a></div>
+    </article>
   </div>
-
 </section>
 
-<!-- =========================
-     ACHIEVEMENTS
-========================= -->
-
-<section id="achievements">
-
-  <h2 class="section-title">
-    Achievements & Certifications
-  </h2>
-
-  <div class="grid">
-
-    <div class="card">
-
-      <h3>
-        Research Paper Presentation
-      </h3>
-
-      <p>
-
-        Presented a research paper on
-        Medical Image Segmentation using U-Net,
-        discussing architecture,
-        training process,
-        preprocessing,
-        and performance evaluation metrics.
-
-      </p>
-
-    </div>
-
-    
-
-    <div class="card">
-
-      <h3>
-        Medical Image Segmentation Training
-      </h3>
-
-      <p>
-
-        Completed Medical Image Segmentation Training
-        at Centre for Health Innovation (CHI),
-        focusing on U-Net architecture,
-        MedSAM model,
-        dataset preprocessing,
-        and segmentation evaluation techniques.
-
-      </p>
-
-    </div>
-
-  </div>
-
+<section id="research">
+  <h2 class="section-title">Research & Academic Work</h2>
+  <article class="card">
+    <p class="project-type">Medical Image Analysis</p>
+    <h3>“Benchmarking MedSAM Against CNN and U-Net for Organ-Wise Medical Image Segmentation”</h3>
+    <p>This research work focuses on comparing medical image segmentation approaches, including CNN/U-Net-based segmentation and MedSAM. The work considers image preprocessing, segmentation masks and quantitative evaluation to understand model performance across medical imaging tasks.</p>
+    <p class="project-note">Publication status: Published (as informed). The journal/conference name, publication date, DOI and paper URL have not yet been provided, so they are intentionally not displayed.</p>
+  </article>
 </section>
 
-<!-- =========================
-     CONTACT
-========================= -->
+
+<section id="certifications">
+  <h2 class="section-title">Certifications & Training</h2>
+  <p class="section-intro">Professional learning, technical training and internship credentials.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>Complete JavaScript with HTML5, CSS3 from Zero to Expert — 2026</h3>
+      <p class="meta">Udemy · 17 total hours · 31 January 2026</p>
+      <p>Completed the JavaScript, HTML5 and CSS3 course instructed by Hemanth Kumar.</p>
+      <div class="card-links"><a href="https://ude.my/UC-7babbf78-9b2c-438d-8a91-abac0b895592" target="_blank" rel="noopener"><i class="fa-solid fa-certificate"></i> Verify Certificate</a></div>
+      <p class="project-note">Certificate ID: UC-7babbf78-9b2c-438d-8a91-abac0b895592</p>
+    </article>
+    <article class="card">
+      <h3>Introduction to Machine Learning</h3>
+      <p class="meta">IIIT Delhi · 1 February – 31 March 2026</p>
+      <p>Training programme under the MeitY-funded “Multilevel Capacity Building and Skilling in Industry-aligned Emerging Technologies” project.</p>
+    </article>
+    <article class="card">
+      <h3>Medical Image Segmentation Using MedSAM</h3>
+      <p class="meta">Centre for Health Innovations (CHI), MRIIRS · 8 weeks from 16 June 2025</p>
+      <p>Internship completion certificate for work on the medical image segmentation project using MedSAM.</p>
+    </article>
+    <article class="card">
+      <h3>Full Stack Web Developer Internship</h3>
+      <p class="meta">Engineers World Pvt. Ltd. · 25 February – 23 August 2026</p>
+      <p>Successfully completed a six-month internship as a Full Stack Web Developer Intern.</p>
+    </article>
+  </div>
+</section>
 
 <section id="contact">
-
-  <h2 class="section-title">
-    Contact
-  </h2>
-
+  <h2 class="section-title">Get In Touch</h2>
   <div class="contact-container">
-
-    <div class="contact-info">
-
-      <p>
-        <i class="fa-solid fa-user"></i>
-        Avula Venkata Naga Venu
-      </p>
-
-      <p>
-        <i class="fa-solid fa-envelope"></i>
-        venkatanagavenuavula@gmail.com
-      </p>
-
-      <p>
-        <i class="fa-solid fa-phone"></i>
-        +91-6304809364
-      </p>
-
-      <p>
-        <i class="fa-brands fa-linkedin"></i>
-
-        <a href="https://linkedin.com/in/venkatanagavenu-avula"
-        target="_blank"
-        style="color:#00f5ff; text-decoration:none;">
-
-        linkedin.com/in/venkatanagavenu-avula
-
-        </a>
-      </p>
-
-      <p>
-        <i class="fa-solid fa-location-dot"></i>
-        Delhi, India
-      </p>
-
+    <div class="contact-info card">
+      <p><i class="fa-solid fa-user"></i> Avula Venkata Naga Venu</p>
+      <p><i class="fa-solid fa-envelope"></i><a href="mailto:venkatanagavenuavula@gmail.com">venkatanagavenuavula@gmail.com</a></p>
+      <p><i class="fa-solid fa-phone"></i><a href="tel:+918978451265">+91 89784 51265</a></p>
+      <p><i class="fa-brands fa-linkedin"></i><a href="https://linkedin.com/in/venkatanagavenu-avula" target="_blank" rel="noopener">LinkedIn Profile</a></p>
+      <p><i class="fa-brands fa-github"></i><a href="https://github.com/AvulaVenkataNagaVenu" target="_blank" rel="noopener">GitHub Profile</a></p>
+      <p><i class="fa-solid fa-location-dot"></i>India</p>
     </div>
-
-    <form class="contact-form">
-
-      <input type="text" placeholder="Your Name" />
-
-      <input type="email" placeholder="Your Email" />
-
-      <textarea placeholder="Your Message"></textarea>
-
-      <button class="btn-primary">
-        Send Message
-      </button>
-
+    <form class="contact-form card" id="contactForm">
+      <input type="text" id="contactName" placeholder="Your Name" aria-label="Your name" required>
+      <input type="email" id="contactEmail" placeholder="Your Email" aria-label="Your email" required>
+      <textarea id="contactMessage" placeholder="Your Message" aria-label="Your message" required></textarea>
+      <button type="submit" class="btn-primary"><i class="fa-regular fa-paper-plane"></i> Send Message</button>
+      <p class="form-note">This form opens your email application with the message prepared; it does not send data to a server.</p>
     </form>
-
   </div>
-
 </section>
 
-<!-- =========================
-     FOOTER
-========================= -->
-
-<footer>
-
-  © 2026 Avula Venkata Naga Venu.
-  All Rights Reserved.
-
-</footer>
-
-<!-- =========================
-     THREE JS PARTICLES
-========================= -->
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<footer>© <span id="year"></span> Avula Venkata Naga Venu · Built with HTML, CSS & JavaScript</footer>
 
 <script>
+/* Mobile navigation */
+const menuToggle=document.getElementById('menuToggle');
+const navLinks=document.getElementById('navLinks');
+menuToggle.addEventListener('click',()=>{
+  const open=navLinks.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded',String(open));
+  menuToggle.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';
+});
+navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+  navLinks.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded','false');
+  menuToggle.innerHTML='<i class="fa-solid fa-bars"></i>';
+}));
+document.getElementById('year').textContent=new Date().getFullYear();
 
-const scene = new THREE.Scene();
-
-const camera = new THREE.PerspectiveCamera(
-  75,
-  window.innerWidth / window.innerHeight,
-  0.1,
-  1000
-);
-
-const renderer = new THREE.WebGLRenderer({
-  alpha:true
+/* Contact form: opens a prefilled email draft */
+document.getElementById('contactForm').addEventListener('submit',function(event){
+  event.preventDefault();
+  const name=document.getElementById('contactName').value.trim();
+  const email=document.getElementById('contactEmail').value.trim();
+  const message=document.getElementById('contactMessage').value.trim();
+  const subject=encodeURIComponent('Portfolio enquiry from '+name);
+  const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);
+  window.location.href='mailto:venkatanagavenuavula@gmail.com?subject='+subject+'&body='+body;
 });
 
-renderer.setSize(
-  window.innerWidth,
-  window.innerHeight
-);
-
-renderer.domElement.style.position = "fixed";
-renderer.domElement.style.top = 0;
-renderer.domElement.style.left = 0;
-renderer.domElement.style.zIndex = "-1";
-
-document.body.appendChild(renderer.domElement);
-
-/* PARTICLES */
-
-const geometry = new THREE.BufferGeometry();
-
-const vertices = [];
-const colors = [];
-
-for(let i=0;i<4000;i++){
-
-  let x = (Math.random()-0.5)*2000;
-  let y = (Math.random()-0.5)*2000;
-  let z = (Math.random()-0.5)*2000;
-
-  vertices.push(x,y,z);
-
-  let color = new THREE.Color(
-    Math.random()>0.5 ? "#22c55e" : "#4ade80"
-  );
-
-  colors.push(color.r,color.g,color.b);
+/* Lightweight animated particles in the original green theme */
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let particles=[];
+function resizeCanvas(){
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=window.innerWidth*dpr;
+  canvas.height=window.innerHeight*dpr;
+  canvas.style.width=window.innerWidth+'px';
+  canvas.style.height=window.innerHeight+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.min(95,Math.floor(window.innerWidth/14));
+  particles=Array.from({length:count},()=>({
+    x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,
+    vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,
+    r:Math.random()*1.5+.5
+  }));
 }
-
-geometry.setAttribute(
-  "position",
-  new THREE.Float32BufferAttribute(vertices,3)
-);
-
-geometry.setAttribute(
-  "color",
-  new THREE.Float32BufferAttribute(colors,3)
-);
-
-const material = new THREE.PointsMaterial({
-  size:2,
-  vertexColors:true,
-  transparent:true
-});
-
-const particles = new THREE.Points(
-  geometry,
-  material
-);
-
-scene.add(particles);
-
-camera.position.z = 600;
-
-/* ANIMATION */
-
-function animate(){
-
-  requestAnimationFrame(animate);
-
-  particles.rotation.y += 0.001;
-  particles.rotation.x += 0.0005;
-
-  renderer.render(scene,camera);
+function animateParticles(){
+  ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+  for(let i=0;i<particles.length;i++){
+    const p=particles[i];p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>window.innerWidth)p.vx*=-1;
+    if(p.y<0||p.y>window.innerHeight)p.vy*=-1;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle='rgba(34,197,94,.65)';ctx.fill();
+    for(let j=i+1;j<particles.length;j++){
+      const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.hypot(dx,dy);
+      if(dist<115){
+        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+        ctx.strokeStyle='rgba(34,197,94,'+(0.11*(1-dist/115))+')';
+        ctx.lineWidth=.6;ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animateParticles);
 }
-
-animate();
-
-/* RESPONSIVE */
-
-window.addEventListener("resize",()=>{
-
-  camera.aspect =
-  window.innerWidth/window.innerHeight;
-
-  camera.updateProjectionMatrix();
-
-  renderer.setSize(
-    window.innerWidth,
-    window.innerHeight
-  );
-});
-
+window.addEventListener('resize',resizeCanvas);
+resizeCanvas();animateParticles();
 </script>
-
 </body>
 </html>
